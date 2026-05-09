@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{%load static %}
+<link rel="stylesheet" href="{% static 'unisubject/home.css' %}">
+{% if user.is_authenticated %}
+Hi {{ user.username }}!
+<a href="{% url 'unisubject' %}">Get Started</a>
+<form action="{% url 'logout' %}" method="post">
+  {% csrf_token %}
+  <button type="submit">Log Out</button>
+</form>
+{% else %}
+<p>Welcome</p>
+<br>
+<button><a href="{% url 'login' %}">Log In</a></button><br><br>
+<p>New Here?</p>
+<button><a href="{% url 'signup' %}">Sign Up</a></button>
+
+{% endif %}
+{% endblock %}

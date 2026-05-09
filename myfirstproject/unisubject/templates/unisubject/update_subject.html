@@ -1,0 +1,16 @@
+<form action="{% url 'update_subject' id=subject.id %}" method="POST" >
+    {%csrf_token%}
+    <fieldset>
+    <label>Name : </label>
+    <input type="text" name="name" required>
+    <label>Status : </label>
+    <select name="status">
+        <option value="past">Past</option>
+        <option value="future">Future</option>
+        <option value="current">Current</option>
+    </select>
+    <label>Grade : </label>
+    <input type="number" name="grade" value="1"></fieldset>
+    <input type="submit" value="Edit Subject">
+</form>
+<a href="{%url 'index' %}">Back</a>

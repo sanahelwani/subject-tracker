@@ -1,0 +1,19 @@
+<body>
+<ul>
+    {% for su in subjects%}
+    <li>
+        <ul>
+            <li>Name : {{su.name}}</li>
+            <li>Status : {{su.status}}</li>
+            <li>Grade : {{su.grade}}</li>
+            <form method="post" action="{% url 'delete_subject' id=su.id %}" onsubmit="return confirm('Are you sure?')">
+                {%csrf_token%}
+                <input type="submit" value="Delete">
+            </form>
+            <a href="{% url 'update_subject' id=su.id %}">Edit Subject</a>
+        </ul>
+    </li>
+    {%endfor%}
+</ul>
+<a href="{% url 'add_subject' %}">Add Subject</a>
+</body>

@@ -1,0 +1,17 @@
+
+<form action="{% url 'add_subject' %}" method="POST" >
+    {%csrf_token%}
+    <fieldset>
+    <label>Name : </label>
+    <input type="text" name="name" required>
+    <label>Status : </label>
+    <select name="status">
+        <option value="Past">Past</option>
+        <option value="Future">Future</option>
+        <option value="Current">Current</option>
+    </select>
+    <label>Grade : </label>
+    <input type="number" name="grade" value="1"></fieldset>
+    <input type="submit" value="Add Subject">
+</form>
+<a href="{%url 'index' %}">Back</a>

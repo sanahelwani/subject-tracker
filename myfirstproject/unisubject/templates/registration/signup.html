@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'unisubject/style.css' %}">
+
+<h2>Sign up</h2>
+
+<form method="post" class="form">
+    {% csrf_token %}
+
+    <div class="flex-column">
+        <label>Username</label>
+    </div>
+    <div class="inputForm">
+      <label>
+        <input type="text" name="username" class="input" placeholder="Choose a username">
+      </label>
+    </div>
+
+    <div class="flex-column">
+        <label>Email (optional)</label>
+    </div>
+    <div class="inputForm">
+      <label>
+        <input type="email" name="email" class="input" placeholder="your@email.com">
+      </label>
+    </div>
+
+    <div class="flex-column">
+        <label>Password</label>
+    </div>
+    <div class="inputForm">
+      <label>
+        <input type="password" name="password1" class="input" placeholder="Create a password">
+      </label>
+    </div>
+
+    <div class="flex-column">
+        <label>Confirm Password</label>
+    </div>
+    <div class="inputForm">
+      <label>
+        <input type="password" name="password2" class="input" placeholder="Confirm your password">
+      </label>
+    </div>
+
+    <button type="submit" class="button-submit">Sign Up</button>
+</form>
+
+<p class="p">Already have an account? <a href="{% url 'login' %}">Sign In</a></p>
+
+{% endblock %}
